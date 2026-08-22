@@ -1,0 +1,12 @@
+# Synthetic Forensic Log Extract - Incident 2026-AUG-15
+# Case: The Suspicious Download (Synthetic Training Evidence)
+
+[2026-08-15 08:52:10 UTC] Windows EventLog Security (EventID: 4624): Successful Logon for User 'finance_intern' on Workstation WORKSTATION-04 from LogonType 2 (Interactive).
+[2026-08-15 08:55:40 UTC] System Network Adapter: DHCP Lease Acquired: IP 192.168.1.104 Mask 255.255.255.0 Gateway 192.168.1.1 DNS 192.168.1.1
+[2026-08-15 09:02:15 UTC] Chrome Browser Launched: Process PID 4120 by finance_intern
+[2026-08-15 09:12:34 UTC] HTTP GET Request: http://cloud-leak.test/download.php?auth=session984&target=confidential_salaries.zip (Client IP: 192.168.1.104 -> Server IP: 203.0.113.88:80)
+[2026-08-15 09:14:02 UTC] Download Manager: File Saved to C:\Users\finance_intern\Downloads\confidential_salaries.zip (Size: 4281900 bytes, SHA-256: 8f4a3c119e0b82da61e948c2014fbca981245781a982928374619a8bc43198ff)
+[2026-08-15 09:20:18 UTC] Windows Explorer: Archive extracted to C:\Users\finance_intern\Documents\Confidential\
+[2026-08-15 09:25:40 UTC] NTFS File System: File C:\Users\finance_intern\Downloads\confidential_salaries.zip marked for DELETION ($MFT Record 14208, InUse Flag toggled to 0)
+[2026-08-15 09:28:10 UTC] USB PnP Event: Removable Device SanDisk 32GB (Serial: SDCZ48-032G-U46) connected as Drive E:\
+[2026-08-15 09:32:00 UTC] User Logoff (EventID: 4647) initiated for finance_intern.

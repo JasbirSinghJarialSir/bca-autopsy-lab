@@ -1,0 +1,613 @@
+/* ===================================================================
+   BCA DIGITAL FORENSICS LAB - DESIGN SYSTEM & STYLESHEET
+   Aesthetics: Cyber-Security Lab, Forensic Console, High-Contrast Academic
+   =================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+:root {
+    /* Light Mode Palette */
+    --bg-primary: #f8fafc;
+    --bg-secondary: #ffffff;
+    --bg-tertiary: #f1f5f9;
+    --bg-card: #ffffff;
+    --bg-glass: rgba(255, 255, 255, 0.85);
+    
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --text-muted: #64748b;
+    --text-inverse: #ffffff;
+    
+    --border-color: #e2e8f0;
+    --border-subtle: #cbd5e1;
+    
+    --cyber-cyan: #0284c7;
+    --cyber-cyan-light: #e0f2fe;
+    --cyber-blue: #2563eb;
+    --cyber-blue-light: #dbeafe;
+    --cyber-emerald: #059669;
+    --cyber-emerald-light: #d1fae5;
+    --cyber-purple: #7c3aed;
+    --cyber-purple-light: #ede9fe;
+    --cyber-amber: #d97706;
+    --cyber-amber-light: #fef3c7;
+    --cyber-danger: #dc2626;
+    --cyber-danger-light: #fee2e2;
+    
+    --card-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+    --card-shadow-hover: 0 12px 24px -4px rgba(0, 0, 0, 0.08), 0 4px 8px -2px rgba(0, 0, 0, 0.04);
+    --terminal-bg: #0f172a;
+    --terminal-text: #38bdf8;
+    
+    --sidebar-width: 290px;
+    --navbar-height: 72px;
+}
+
+[data-theme="dark"] {
+    /* Dark Mode Palette */
+    --bg-primary: #090d16;
+    --bg-secondary: #0f172a;
+    --bg-tertiary: #1e293b;
+    --bg-card: #111827;
+    --bg-glass: rgba(17, 24, 39, 0.75);
+    
+    --text-primary: #f8fafc;
+    --text-secondary: #cbd5e1;
+    --text-muted: #94a3b8;
+    --text-inverse: #0f172a;
+    
+    --border-color: #1e293b;
+    --border-subtle: #334155;
+    
+    --cyber-cyan: #38bdf8;
+    --cyber-cyan-light: rgba(56, 189, 248, 0.12);
+    --cyber-blue: #60a5fa;
+    --cyber-blue-light: rgba(96, 165, 250, 0.12);
+    --cyber-emerald: #34d399;
+    --cyber-emerald-light: rgba(52, 211, 153, 0.12);
+    --cyber-purple: #a78bfa;
+    --cyber-purple-light: rgba(167, 139, 250, 0.12);
+    --cyber-amber: #fbbf24;
+    --cyber-amber-light: rgba(251, 191, 36, 0.12);
+    --cyber-danger: #f87171;
+    --cyber-danger-light: rgba(248, 113, 113, 0.12);
+    
+    --card-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    --card-shadow-hover: 0 12px 30px rgba(56, 189, 248, 0.1);
+    --terminal-bg: #030712;
+    --terminal-text: #38bdf8;
+}
+
+/* Base resets & typography */
+* {
+    box-sizing: border-box;
+    transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.65;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+code, pre, .font-mono {
+    font-family: 'JetBrains Mono', monospace;
+}
+
+a {
+    color: var(--cyber-cyan);
+    text-decoration: none;
+}
+a:hover {
+    color: var(--cyber-blue);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+::-webkit-scrollbar-track {
+    background: var(--bg-primary);
+}
+::-webkit-scrollbar-thumb {
+    background: var(--border-subtle);
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--text-muted);
+}
+
+/* ===================================================================
+   NAVIGATION BAR
+   =================================================================== */
+.cyber-navbar {
+    background-color: var(--bg-secondary);
+    border-bottom: 1px solid var(--border-color);
+    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
+    min-height: var(--navbar-height);
+    position: sticky;
+    top: 0;
+    z-index: 1030;
+    backdrop-filter: blur(10px);
+}
+
+.brand-badge {
+    background: linear-gradient(135deg, var(--cyber-cyan), var(--cyber-purple));
+    color: white;
+    font-weight: 700;
+    padding: 0.35rem 0.65rem;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.brand-text {
+    font-weight: 800;
+    font-size: 1.15rem;
+    letter-spacing: -0.3px;
+    color: var(--text-primary);
+}
+
+.nav-link {
+    font-weight: 500;
+    color: var(--text-secondary) !important;
+    padding: 0.5rem 0.85rem !important;
+    border-radius: 6px;
+    font-size: 0.925rem;
+}
+.nav-link:hover, .nav-link.active {
+    color: var(--cyber-cyan) !important;
+    background-color: var(--cyber-cyan-light);
+}
+
+.btn-theme-toggle {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-tertiary);
+    color: var(--text-secondary);
+    cursor: pointer;
+}
+.btn-theme-toggle:hover {
+    color: var(--cyber-cyan);
+    border-color: var(--cyber-cyan);
+}
+
+/* ===================================================================
+   HERO & CARDS
+   =================================================================== */
+.hero-section {
+    position: relative;
+    padding: 5rem 0 4rem 0;
+    background: radial-gradient(circle at 80% 20%, var(--cyber-cyan-light) 0%, transparent 60%),
+                radial-gradient(circle at 10% 80%, var(--cyber-purple-light) 0%, transparent 50%);
+    border-bottom: 1px solid var(--border-color);
+    overflow: hidden;
+}
+
+.hero-title {
+    font-weight: 800;
+    font-size: 2.75rem;
+    line-height: 1.15;
+    letter-spacing: -0.75px;
+    margin-bottom: 1.25rem;
+}
+
+.hero-title .gradient-text {
+    background: linear-gradient(135deg, var(--cyber-cyan), var(--cyber-purple));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero-subtitle {
+    font-size: 1.15rem;
+    color: var(--text-secondary);
+    max-width: 680px;
+    margin-bottom: 2rem;
+}
+
+.cyber-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: var(--card-shadow);
+    position: relative;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.cyber-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--card-shadow-hover);
+    border-color: var(--cyber-cyan);
+}
+
+.stat-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 1.25rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+}
+.stat-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+}
+.stat-icon.cyan { background: var(--cyber-cyan-light); color: var(--cyber-cyan); }
+.stat-icon.emerald { background: var(--cyber-emerald-light); color: var(--cyber-emerald); }
+.stat-icon.purple { background: var(--cyber-purple-light); color: var(--cyber-purple); }
+.stat-icon.amber { background: var(--cyber-amber-light); color: var(--cyber-amber); }
+
+.stat-value {
+    font-size: 1.75rem;
+    font-weight: 800;
+    line-height: 1;
+    margin-bottom: 0.25rem;
+    color: var(--text-primary);
+}
+.stat-label {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* ===================================================================
+   PEDAGOGICAL CALLOUT BOXES
+   =================================================================== */
+.pedagogy-box {
+    border-radius: 10px;
+    padding: 1.35rem 1.5rem;
+    margin-bottom: 1.75rem;
+    position: relative;
+    border-left: 5px solid;
+    background-color: var(--bg-card);
+    border-top: 1px solid var(--border-color);
+    border-right: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.pedagogy-box .box-header {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    font-weight: 700;
+    font-size: 1.05rem;
+    margin-bottom: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Concept Box */
+.concept-box {
+    border-left-color: var(--cyber-cyan);
+}
+.concept-box .box-header {
+    color: var(--cyber-cyan);
+}
+
+/* Why It Matters Box */
+.why-matters-box {
+    border-left-color: var(--cyber-purple);
+}
+.why-matters-box .box-header {
+    color: var(--cyber-purple);
+}
+
+/* Networking Connection Box */
+.network-connection-box {
+    border-left-color: #4f46e5;
+    background: radial-gradient(circle at 95% 10%, rgba(79, 70, 229, 0.05), transparent 50%), var(--bg-card);
+}
+.network-connection-box .box-header {
+    color: #4f46e5;
+}
+
+/* Investigator Tip Box */
+.investigator-tip-box {
+    border-left-color: var(--cyber-emerald);
+}
+.investigator-tip-box .box-header {
+    color: var(--cyber-emerald);
+}
+
+/* Warning / Caution Box */
+.warning-box {
+    border-left-color: var(--cyber-amber);
+    background-color: var(--cyber-amber-light);
+}
+.warning-box .box-header {
+    color: var(--cyber-amber);
+}
+
+/* Hands-On Practice Box */
+.hands-on-box {
+    border-left-color: var(--cyber-blue);
+    background-color: var(--bg-card);
+}
+.hands-on-box .box-header {
+    color: var(--cyber-blue);
+}
+
+/* Terminal & Code Blocks */
+.cyber-terminal {
+    background-color: var(--terminal-bg);
+    color: var(--terminal-text);
+    border-radius: 8px;
+    padding: 1.25rem;
+    margin: 1rem 0;
+    font-size: 0.9rem;
+    overflow-x: auto;
+    border: 1px solid var(--border-subtle);
+    position: relative;
+}
+.terminal-header {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 0.75rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+.terminal-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+}
+.terminal-dot.red { background: #ef4444; }
+.terminal-dot.yellow { background: #f59e0b; }
+.terminal-dot.green { background: #10b981; }
+.terminal-title {
+    font-size: 0.75rem;
+    color: #94a3b8;
+    margin-left: 0.5rem;
+    font-family: 'JetBrains Mono', monospace;
+}
+
+/* ===================================================================
+   LEARNING SIDEBAR & ROADMAP
+   =================================================================== */
+.learning-sidebar {
+    background-color: var(--bg-secondary);
+    border-right: 1px solid var(--border-color);
+    padding: 1.5rem 1rem;
+    height: calc(100vh - var(--navbar-height));
+    position: sticky;
+    top: var(--navbar-height);
+    overflow-y: auto;
+}
+
+.sidebar-module-title {
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.75px;
+    color: var(--text-muted);
+    margin: 1.25rem 0 0.5rem 0.5rem;
+}
+
+.sidebar-session-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.55rem 0.75rem;
+    border-radius: 6px;
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    margin-bottom: 0.25rem;
+}
+.sidebar-session-link:hover {
+    background-color: var(--bg-tertiary);
+    color: var(--cyber-cyan);
+}
+.sidebar-session-link.active {
+    background-color: var(--cyber-cyan-light);
+    color: var(--cyber-cyan);
+    font-weight: 600;
+    border-left: 3px solid var(--cyber-cyan);
+}
+.sidebar-session-link .status-icon {
+    font-size: 0.85rem;
+}
+.sidebar-session-link .status-icon.completed {
+    color: var(--cyber-emerald);
+}
+
+/* Visual Learning Roadmap */
+.learning-roadmap {
+    position: relative;
+    padding: 2rem 0;
+}
+.roadmap-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+    position: relative;
+}
+.roadmap-step::before {
+    content: '';
+    position: absolute;
+    left: 24px;
+    top: 48px;
+    bottom: -32px;
+    width: 2px;
+    background-color: var(--border-color);
+}
+.roadmap-step:last-child::before {
+    display: none;
+}
+.roadmap-badge {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background-color: var(--bg-card);
+    border: 2px solid var(--cyber-cyan);
+    color: var(--cyber-cyan);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 1.15rem;
+    flex-shrink: 0;
+    z-index: 2;
+}
+
+/* ===================================================================
+   SCREENSHOT PLACEHOLDER COMPONENT
+   =================================================================== */
+.autopsy-screenshot-container {
+    background-color: var(--bg-tertiary);
+    border: 2px dashed var(--border-subtle);
+    border-radius: 8px;
+    padding: 2rem 1.5rem;
+    text-align: center;
+    margin: 1.5rem 0;
+}
+.autopsy-screenshot-img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 6px;
+    border: 1px solid var(--border-color);
+    box-shadow: var(--card-shadow);
+}
+.screenshot-caption {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-top: 0.75rem;
+    font-weight: 500;
+}
+
+/* ===================================================================
+   QUIZ COMPONENT
+   =================================================================== */
+.quiz-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 1.75rem;
+    margin-bottom: 1.5rem;
+}
+.quiz-option-label {
+    display: block;
+    padding: 0.9rem 1.25rem;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    margin-bottom: 0.75rem;
+    cursor: pointer;
+    background-color: var(--bg-secondary);
+    transition: all 0.2s ease;
+}
+.quiz-option-label:hover {
+    border-color: var(--cyber-cyan);
+    background-color: var(--cyber-cyan-light);
+}
+.quiz-option-label.selected {
+    border-color: var(--cyber-cyan);
+    background-color: var(--cyber-cyan-light);
+    font-weight: 600;
+}
+.quiz-option-label.correct {
+    border-color: var(--cyber-emerald) !important;
+    background-color: var(--cyber-emerald-light) !important;
+    color: var(--cyber-emerald) !important;
+}
+.quiz-option-label.incorrect {
+    border-color: var(--cyber-danger) !important;
+    background-color: var(--cyber-danger-light) !important;
+    color: var(--cyber-danger) !important;
+}
+.quiz-explanation {
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+    margin-top: 1rem;
+    font-size: 0.9rem;
+    background-color: var(--bg-tertiary);
+    border-left: 4px solid var(--cyber-cyan);
+}
+
+/* ===================================================================
+   TABLES & BADGES
+   =================================================================== */
+.table-cyber {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    overflow: hidden;
+}
+.table-cyber th {
+    background-color: var(--bg-tertiary);
+    color: var(--text-primary);
+    font-weight: 600;
+    font-size: 0.875rem;
+    padding: 0.85rem 1rem;
+    border-bottom: 1px solid var(--border-color);
+}
+.table-cyber td {
+    padding: 0.85rem 1rem;
+    border-bottom: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+.table-cyber tr:last-child td {
+    border-bottom: none;
+}
+.table-cyber tr:hover td {
+    background-color: var(--bg-tertiary);
+}
+
+.badge-cyber {
+    padding: 0.35rem 0.65rem;
+    border-radius: 6px;
+    font-size: 0.775rem;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+.badge-cyber.cyan { background: var(--cyber-cyan-light); color: var(--cyber-cyan); }
+.badge-cyber.emerald { background: var(--cyber-emerald-light); color: var(--cyber-emerald); }
+.badge-cyber.purple { background: var(--cyber-purple-light); color: var(--cyber-purple); }
+.badge-cyber.amber { background: var(--cyber-amber-light); color: var(--cyber-amber); }
+.badge-cyber.danger { background: var(--cyber-danger-light); color: var(--cyber-danger); }
+
+/* Footer styling */
+.cyber-footer {
+    background-color: var(--bg-secondary);
+    border-top: 1px solid var(--border-color);
+    padding: 3rem 0 2rem 0;
+    margin-top: auto;
+}
+
+/* Progress circle & bars */
+.progress-cyber {
+    height: 10px;
+    border-radius: 5px;
+    background-color: var(--bg-tertiary);
+    overflow: hidden;
+}
+.progress-cyber-bar {
+    background: linear-gradient(90deg, var(--cyber-cyan), var(--cyber-purple));
+    height: 100%;
+    border-radius: 5px;
+}

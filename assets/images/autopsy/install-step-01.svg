@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="100%" height="100%">
+  <rect width="800" height="450" fill="#0f172a" rx="8"/>
+  <rect x="20" y="20" width="760" height="410" fill="#1e293b" rx="6" stroke="#334155" stroke-dasharray="8 8"/>
+  <circle cx="400" cy="180" r="45" fill="#0284c7" opacity="0.2"/>
+  <path d="M380 170 L400 150 L420 170 M400 155 L400 205 M370 200 L430 200" stroke="#38bdf8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <text x="400" y="260" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="20" font-weight="bold" text-anchor="middle">AUTOPSY 4.3.0 SCREENSHOT PLACEHOLDER</text>
+  <text x="400" y="290" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="14" text-anchor="middle">Figure: Installation &amp; Setup Wizard Step</text>
+  <text x="400" y="325" fill="#38bdf8" font-family="monospace" font-size="12" text-anchor="middle">assets/images/autopsy/install-step-01.png (Faculty can replace with real capture)</text>
+</svg>

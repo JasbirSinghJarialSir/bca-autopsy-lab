@@ -1,0 +1,26 @@
+# Operating System & Editor Files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Large Forensic Evidence Disk Images (Never commit raw disk images)
+*.raw
+*.dd
+*.e01
+*.vmdk
+*.vhd
+*.img
+training-data/*.raw
+training-data/*.dd
+training-data/*.e01
+
+# Autopsy Case Databases & Output Caches
+*.aut
+autopsy.db
+*.log
+scratch/
+tmp/
