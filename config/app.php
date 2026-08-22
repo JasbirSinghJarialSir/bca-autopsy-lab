@@ -10,7 +10,7 @@ if (session_status() === PHP_SESSION_NONE) {
         'lifetime' => 86400,
         'path'     => '/',
         'domain'   => $_SERVER['HTTP_HOST'] ?? '',
-        'secure'   => isset($_SERVER['HTTPS']),
+        'secure'   => isset($_SERVER['HTTPS']) || (!empty($_SERVER['HTTP_X_FORWARDED_PROTO']) && $_SERVER['HTTP_X_FORWARDED_PROTO'] === 'https'),
         'httponly' => true,
         'samesite' => 'Lax'
     ]);
@@ -20,16 +20,22 @@ if (session_status() === PHP_SESSION_NONE) {
 // Set default timezone
 date_default_timezone_set('Asia/Kolkata');
 
-// Base URL calculation
-$protocol = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off' || ($_SERVER['SERVER_PORT'] ?? 80) == 443) ? "https://" : "http://";
-$host = $_SERVER['HTTP_HOST'] ?? 'localhost';
-$scriptDir = str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? ''));
+// Base URL calculation (Dynamic support for Local XAMPP subfolder and Cloud Root domain)
+$isHttps = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
+    || ($_SERVER['SERVER_PORT'] ?? 80) == 443
+    || (!empty($_SERVER['HTTP_X_FORWARDED_PROTO']) && $_SERVER['HTTP_X_FORWARDED_PROTO'] === 'https');
 
-// Normalize root path for bca-autopsy-lab
-if (preg_match('#^(/[^/]+)#', $scriptDir, $matches) && strpos($matches[1], 'bca-autopsy-lab') !== false) {
-    $basePath = $matches[1];
-} else {
+$protocol = $isHttps ? "https://" : "http://";
+$host = $_SERVER['HTTP_HOST'] ?? 'localhost';
+$scriptName = str_replace('\\', '/', $_SERVER['SCRIPT_NAME'] ?? '');
+$scriptDir = dirname($scriptName);
+
+// Check if running inside /bca-autopsy-lab subfolder or at root /
+if (strpos($scriptName, '/bca-autopsy-lab/') !== false || strpos($scriptDir, '/bca-autopsy-lab') !== false) {
     $basePath = '/bca-autopsy-lab';
+} else {
+    // Running at root (e.g. Railway / Docker)
+    $basePath = ($scriptDir === '/' || $scriptDir === '\\' || $scriptDir === '.') ? '' : rtrim($scriptDir, '/');
 }
 
 define('BASE_URL', rtrim($protocol . $host . $basePath, '/'));
